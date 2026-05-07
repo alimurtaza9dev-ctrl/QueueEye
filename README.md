@@ -22,3 +22,44 @@ There is no way to track queue progress remotely. QueueEye fixes this with just 
 Firebase Realtime DB
 ↓
 Everyone else sees live number + ETA: "Your turn in 38 mins. Leave home now!"
+
+---
+
+## 🚀 Features
+
+| Feature | Description |
+|---|---|
+| 📡 Live Token Streaming | Real-time token updates via Firebase |
+| ⏱ Smart ETA | "Leave home now!" / "Head to counter!" / "Your turn NOW!" |
+| 👥 Crowd Estimation | ML Kit estimates queue length from camera |
+| 🔔 Ping Alerts | Get notified when your token is close |
+| 💰 Streamer Rewards | Earn Rs 50 / 2hrs via Easypaisa |
+| 💳 Premium Features | Rs 20 to skip ads or get priority ping |
+| 📊 Visit History | Track previous office visits locally |
+
+---
+
+## 🏢 Supported Offices
+
+- NADRA Lahore
+- NADRA Karachi
+- Passport Office Lahore
+- Excise Office Lahore
+
+---
+
+## 🛠 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React Native + Expo | Mobile app framework |
+| Firebase Realtime Database | Live token streaming |
+| AsyncStorage | Local data persistence |
+| React Navigation | Screen routing |
+| ML Kit OCR | Token number reading |
+| ML Kit Face Detection | Crowd size estimation |
+| Expo Notifications | Push alerts |
+
+---
+
+## 📂 Project Structure
