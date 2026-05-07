@@ -16,3 +16,9 @@ There is no way to track queue progress remotely. QueueEye fixes this with just 
 ---
 
 ## 💡 How It Works
+
+1 person at office → points phone at token screen → OCR reads "Now Serving 44"
+↓
+Firebase Realtime DB
+↓
+Everyone else sees live number + ETA: "Your turn in 38 mins. Leave home now!"
