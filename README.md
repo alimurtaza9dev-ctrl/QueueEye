@@ -83,3 +83,108 @@ QueueEye/
 │       └── AppNavigator.js
 ├── App.js
 └── app.json
+
+---
+
+## ⚙️ Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/alimurtaza9dev-ctrl/QueueEye.git
+cd QueueEye
+
+# Install dependencies
+npm install
+
+# Run on web
+npx expo start --web
+
+# Run on Android
+npx expo start --android
+```
+
+---
+
+## 🔥 Firebase Setup
+
+1. Create project at [console.firebase.google.com](https://console.firebase.google.com)
+2. Enable **Realtime Database** in Test mode
+3. Copy your config into `src/services/firebase.js`
+
+Database structure:
+```json
+{
+  "offices": {
+    "nadra_lahore": {
+      "currentToken": 44,
+      "crowdSize": 70,
+      "streamerActive": true,
+      "updatedAt": 1715000000000
+    }
+  }
+}
+```
+
+---
+
+## 🗄 Database Design
+
+### Firebase Realtime Database — Live Data
+| Field | Type | Purpose |
+|---|---|---|
+| currentToken | Integer | Token number now being served |
+| crowdSize | Integer | Estimated people in queue |
+| streamerActive | Boolean | Is someone streaming live |
+| updatedAt | Timestamp | Last update time |
+
+### AsyncStorage — Local Data
+| Key | Purpose |
+|---|---|
+| token_{officeId} | User's saved token number |
+| history | Recent visit history |
+| setting_paid_plan | Premium subscription status |
+
+---
+
+## 🤖 Unique Feature — ML Crowd Estimation
+
+```javascript
+import { FaceDetector } from '@react-native-ml-kit/face-detection';
+
+export async function estimateCrowd(imageUri) {
+  const faces = await FaceDetector.detect(imageUri, { performanceMode: 'fast' });
+  // Multiply by 3 — many people face away or are partially hidden
+  return faces.length * 3;
+}
+```
+
+Watchers see warnings like:
+- 🔴 Very long queue (80+ people). Come tomorrow.
+- 🟡 Long queue. Expect a wait.
+- ✅ Short queue! Great time to go.
+
+---
+
+## 📸 Screenshots
+
+| Home Screen | Streaming Screen |
+|---|---|
+| Office selection + token input | Live camera + earnings counter |
+
+| Watch Queue | Payment Screen |
+|---|---|
+| Live token + ETA | Premium plans via Easypaisa |
+
+---
+
+## 👤 Developer
+
+**Ali Murtaza**
+Government College University Faisalabad
+Mobile Application Development — Assignment #2 (2026)
+
+---
+
+## 📄 License
+
+This project is for educational purposes only.
