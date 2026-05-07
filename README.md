@@ -63,3 +63,23 @@ Everyone else sees live number + ETA: "Your turn in 38 mins. Leave home now!"
 ---
 
 ## 📂 Project Structure
+
+QueueEye/
+├── src/
+│   ├── screens/
+│   │   ├── HomeScreen.js        ← Office selection
+│   │   ├── StreamerScreen.js    ← Live streaming + OCR
+│   │   ├── WatcherScreen.js     ← Live queue monitor
+│   │   └── PaymentScreen.js     ← Premium features
+│   ├── services/
+│   │   ├── firebase.js          ← Firebase Realtime DB
+│   │   ├── database.js          ← Local AsyncStorage
+│   │   ├── ocr.js               ← ML Kit OCR
+│   │   └── eta.js               ← ETA calculation logic
+│   ├── components/
+│   │   ├── TokenDisplay.js
+│   │   └── ETACard.js
+│   └── navigation/
+│       └── AppNavigator.js
+├── App.js
+└── app.json
